@@ -123,10 +123,10 @@ fix: correct Zod validation for email field
 
 ## 🧰 Recommended Tools
 
-| Tool                   | Purpose                   |
-| ---------------------- | ------------------------- |
-| **Visual Studio Code** | Main code editor          |
-| **DBeaver**            | PostgreSQL GUI management |
+| Tool                   | Purpose                 |
+| ---------------------- | ----------------------- |
+| **Visual Studio Code** | Main code editor        |
+| **DBeaver**            | Database GUI management |
 
 ---
 
