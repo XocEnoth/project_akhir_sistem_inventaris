@@ -1,3 +1,2 @@
 mysql-connector-python
 pywebview
-pwdlib[argon2]
