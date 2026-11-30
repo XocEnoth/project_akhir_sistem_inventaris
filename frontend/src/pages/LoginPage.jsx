@@ -30,6 +30,8 @@ export default function LoginPage() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [authFeedback, setAuthFeedback] = useState(null);
     const [fieldErrors, setFieldErrors] = useState({
         username: "",
         password: "",
@@ -40,6 +42,7 @@ export default function LoginPage() {
         if (fieldErrors.username) {
             setFieldErrors((prev) => ({ ...prev, username: "" }));
         }
+        if (authFeedback) setAuthFeedback(null);
     }
 
     function handlePasswordChange(event) {
@@ -47,15 +50,60 @@ export default function LoginPage() {
         if (fieldErrors.password) {
             setFieldErrors((prev) => ({ ...prev, password: "" }));
         }
+        if (authFeedback) setAuthFeedback(null);
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
 
-        setFieldErrors({
-            username: username.trim() ? "" : "Username wajib diisi.",
+        const trimmedUsername = username.trim();
+        const nextErrors = {
+            username: trimmedUsername ? "" : "Username wajib diisi.",
             password: password ? "" : "Password wajib diisi.",
-        });
+        };
+        setFieldErrors(nextErrors);
+
+        if (nextErrors.username || nextErrors.password) {
+            setAuthFeedback(null);
+            return;
+        }
+
+        const loginApi = window.pywebview?.api?.login;
+        if (!loginApi) {
+            setAuthFeedback({
+                type: "error",
+                message: "Koneksi backend Python belum tersedia.",
+            });
+            return;
+        }
+
+        setIsSubmitting(true);
+        setAuthFeedback(null);
+
+        try {
+            const res = await loginApi(trimmedUsername, password);
+            if (res?.success) {
+                setAuthFeedback({
+                    type: "success",
+                    message: `Login berhasil sebagai ${res.data?.username ?? trimmedUsername}.`,
+                });
+                return;
+            }
+
+            setAuthFeedback({
+                type: "error",
+                message: res?.message || "Username atau password salah.",
+            });
+        } catch (error) {
+            setAuthFeedback({
+                type: "error",
+                message:
+                    error?.message ||
+                    "Terjadi kesalahan saat memverifikasi akun.",
+            });
+        } finally {
+            setIsSubmitting(false);
+        }
     }
 
     return (
@@ -154,6 +202,23 @@ export default function LoginPage() {
                                 melanjutkan.
                             </p>
                         </div>
+
+                        {authFeedback && (
+                            <div
+                                role={
+                                    authFeedback.type === "error"
+                                        ? "alert"
+                                        : "status"
+                                }
+                                className={`mb-5 rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed ${
+                                    authFeedback.type === "error"
+                                        ? "border-rose-200 bg-rose-50 text-rose-800"
+                                        : "border-emerald-200 bg-emerald-50 text-emerald-800"
+                                }`}
+                            >
+                                {authFeedback.message}
+                            </div>
+                        )}
 
                         <form
                             onSubmit={handleSubmit}
@@ -271,9 +336,14 @@ export default function LoginPage() {
 
                             <button
                                 type="submit"
-                                className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus:ring-2 focus:ring-blue-600/30 focus:ring-offset-2 focus:outline-none active:bg-blue-800"
+                                disabled={isSubmitting}
+                                className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus:ring-2 focus:ring-blue-600/30 focus:ring-offset-2 focus:outline-none active:bg-blue-800 disabled:cursor-not-allowed disabled:bg-blue-400"
                             >
-                                <span>Masuk</span>
+                                <span>
+                                    {isSubmitting
+                                        ? "Memverifikasi..."
+                                        : "Masuk"}
+                                </span>
                                 <ArrowRightIcon className="h-4 w-4" />
                             </button>
                         </form>
