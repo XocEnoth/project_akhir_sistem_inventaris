@@ -10,4 +10,4 @@ webview.create_window(
     resizable=True,
 )
 
-webview.start(debug=True)
+webview.start(debug=False)
