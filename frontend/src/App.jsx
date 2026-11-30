@@ -1,30 +1,21 @@
 import { useState } from "react";
 import AppLayout from "./components/AppLayout";
+import BarangPage from "./pages/BarangPage";
+import ClientPage from "./pages/ClientPage";
 import DashboardPage from "./pages/DashboardPage";
-
-const PLACEHOLDER_TITLES = {
-    barang: "Master Barang",
-    client: "Master Client",
-    invoice: "Invoice",
-};
+import InvoicePage from "./pages/InvoicePage";
 
 export default function App() {
     const [activePage, setActivePage] = useState("dashboard");
 
     return (
         <AppLayout activePage={activePage} onNavigate={setActivePage}>
-            {activePage === "dashboard" ? (
+            {activePage === "dashboard" && (
                 <DashboardPage onNavigate={setActivePage} />
-            ) : (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-                    <h2 className="text-base font-semibold text-slate-900">
-                        Halaman {PLACEHOLDER_TITLES[activePage]}
-                    </h2>
-                    <p className="mt-1 text-sm text-slate-500">
-                        Modul ini akan kita bangun di langkah berikutnya.
-                    </p>
-                </div>
             )}
+            {activePage === "barang" && <BarangPage />}
+            {activePage === "client" && <ClientPage />}
+            {activePage === "invoice" && <InvoicePage />}
         </AppLayout>
     );
 }

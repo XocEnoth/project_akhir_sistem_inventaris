@@ -112,7 +112,7 @@ export default function AppLayout({ activePage, onNavigate, children }) {
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 lg:flex">
-            <aside className="hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:w-64 lg:shrink-0">
+            <aside className="hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:w-64 lg:shrink-0 print:hidden">
                 <SidebarContent
                     activePage={activePage}
                     onNavigate={onNavigate}
@@ -120,7 +120,7 @@ export default function AppLayout({ activePage, onNavigate, children }) {
             </aside>
 
             {mobileMenuOpen && (
-                <div className="fixed inset-0 z-40 flex lg:hidden">
+                <div className="fixed inset-0 z-40 flex lg:hidden print:hidden">
                     <div
                         className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
                         onClick={() => setMobileMenuOpen(false)}
@@ -137,7 +137,7 @@ export default function AppLayout({ activePage, onNavigate, children }) {
             )}
 
             <div className="flex min-w-0 flex-1 flex-col">
-                <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-slate-200/90 bg-white/95 px-5 py-3.5 backdrop-blur sm:px-7">
+                <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-slate-200/90 bg-white/95 px-5 py-3.5 backdrop-blur sm:px-7 print:hidden">
                     <div className="flex items-center gap-3">
                         <button
                             type="button"

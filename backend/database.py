@@ -12,16 +12,14 @@ def get_connection():
 def execute_query(query, params=None, fetch=True):
     conn = get_connection()
     cursor = conn.cursor(dictionary=True)
-    cursor.execute(query, params)
 
-    if fetch:
-        result = cursor.fetchall()
+    try:
+        cursor.execute(query, params)
+        if fetch:
+            return cursor.fetchall()
+
+        conn.commit()
+        return cursor.lastrowid
+    finally:
         cursor.close()
         conn.close()
-        return result
-
-    conn.commit()
-    last_id = cursor.lastrowid
-    cursor.close()
-    conn.close()
-    return last_id
