@@ -1,3 +1,4 @@
+import backend.models.assistant as assistant_model
 import backend.models.barang as barang_model
 import backend.models.client as client_model
 import backend.models.dashboard as dashboard_model
@@ -75,3 +76,9 @@ def delete_invoice(invoice_id):
     if not ok:
         return _response(success=False, message=error)
     return _response(message="Invoice berhasil dihapus.")
+
+def ask_assistant(message, history=None):
+    reply, error = assistant_model.ask_assistant(message, history)
+    if error:
+        return _response(success=False, message=error)
+    return _response(data={"reply": reply})

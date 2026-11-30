@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AiAssistantWidget from "./AiAssistantWidget";
 import {
     BrandMarkIcon,
     CloseIcon,
@@ -160,6 +161,8 @@ export default function AppLayout({ activePage, onNavigate, children }) {
 
                 <main className="flex-1 p-5 sm:p-7">{children}</main>
             </div>
+
+            <AiAssistantWidget />
         </div>
     );
 }
