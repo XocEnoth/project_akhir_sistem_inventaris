@@ -29,7 +29,6 @@ const SYSTEM_CAPABILITIES = [
 export default function LoginPage() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
-    const [rememberUsername, setRememberUsername] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [fieldErrors, setFieldErrors] = useState({
         username: "",
@@ -161,7 +160,6 @@ export default function LoginPage() {
                             noValidate
                             className="space-y-4"
                         >
-                            {/* Field Username */}
                             <div>
                                 <label
                                     htmlFor="username"
@@ -207,7 +205,6 @@ export default function LoginPage() {
                                 )}
                             </div>
 
-                            {/* Field Password */}
                             <div>
                                 <label
                                     htmlFor="password"
@@ -272,24 +269,6 @@ export default function LoginPage() {
                                 )}
                             </div>
 
-                            {/* Ingat Username */}
-                            <div className="flex items-center justify-between pt-0.5">
-                                <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-600 select-none">
-                                    <input
-                                        type="checkbox"
-                                        checked={rememberUsername}
-                                        onChange={(event) =>
-                                            setRememberUsername(
-                                                event.target.checked,
-                                            )
-                                        }
-                                        className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-2 focus:ring-blue-600/25"
-                                    />
-                                    <span>Ingat username</span>
-                                </label>
-                            </div>
-
-                            {/* Submit Button */}
                             <button
                                 type="submit"
                                 className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 focus:ring-2 focus:ring-blue-600/30 focus:ring-offset-2 focus:outline-none active:bg-blue-800"
